@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>STEP 1: 기본 Props 전달</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+
+        <!-- 네비게이션 -->
+        <nav class="nav">
+            <a th:href="@{/demo}">🏠 홈</a>
+            <span class="nav-current">STEP 1: 기본 Props 전달</span>
+            <a th:href="@{/demo/step2}">STEP 2 →</a>
+        </nav>
+
+        <!-- 헤더 -->
+        <header class="lab-header">
+            <div class="badge">STEP 1</div>
+            <h1>기본 Props 전달 (Thymeleaf 비교)</h1>
+            <p class="subtitle">React의 Props와 Thymeleaf의 Model 데이터 전달 비교</p>
+        </header>
+
+        <!--
+          ============================================================
+          📌 Props란 무엇인가?
+          ============================================================
+
+          Props = Properties(속성)의 줄임말
+          부모 컴포넌트가 자식 컴포넌트에게 데이터를 전달하는 방법
+
+          React에서의 Props:
+            <UserCard name="김철수" email="kim@test.com" role="Frontend" />
+                       ↑            ↑                     ↑
+                     prop 1       prop 2               prop 3
+
+          Thymeleaf에서 같은 역할:
+            Controller에서 model.addAttribute("name", "김철수")
+            HTML에서        th:text="${name}"
+
+          ============================================================
+          데이터 흐름 비교:
+
+          [Thymeleaf]                        [React]
+          Controller                         부모 컴포넌트(App.jsx)
+              │                                  │
+              ▼                                  ▼
+          model.addAttribute("name","김철수")  <UserCard name="김철수" />
+              │                                  │
+              ▼                                  ▼
+          View: th:text="${name}"             자식: {props.name} 또는 {name}
+          ============================================================
+        -->
+
+        <!-- 비교 섹션 -->
+        <div class="comparison-box">
+            <div class="comparison-col thymeleaf-side">
+                <h3>🍃 Thymeleaf (Controller → Model → View)</h3>
+                <pre class="code-block">
+// Controller (Java)
+model.addAttribute("name", "김철수");
+model.addAttribute("email", "kim@test.com");
+model.addAttribute("role", "Frontend Developer");
+
+&lt;!-- View (HTML) --&gt;
+&lt;h3 th:text="${name}"&gt;이름&lt;/h3&gt;
+&lt;p th:text="${email}"&gt;이메일&lt;/p&gt;
+&lt;span th:text="${role}"&gt;역할&lt;/span&gt;</pre>
+            </div>
+            <div class="vs-divider">VS</div>
+            <div class="comparison-col react-side">
+                <h3>⚛️ React (Props 전달)</h3>
+                <pre class="code-block">
+// 부모 컴포넌트 (App.jsx)
+&lt;UserCard
+  name="김철수"
+  email="kim@test.com"
+  role="Frontend Developer"
+/&gt;
+
+// 자식 컴포넌트 (UserCard.jsx)
+const UserCard = ({ name, email, role }) =&gt; (
+  &lt;div&gt;
+    &lt;h3&gt;{name}&lt;/h3&gt;
+    &lt;p&gt;{email}&lt;/p&gt;
+    &lt;span&gt;{role}&lt;/span&gt;
+  &lt;/div&gt;
+);</pre>
+            </div>
+        </div>
+
+        <!-- 실제 렌더링 결과 -->
+        <div class="result-section">
+            <h2>📌 렌더링 결과</h2>
+            <div class="profile-card">
+                <!--
+                  📌 th:text="${name}"
+                  Controller에서 model.addAttribute("name", "김철수")로 넣은 값이 여기에 표시됨
+                  React 비교: <h3>{name}</h3> 또는 <h3>{props.name}</h3>
+                -->
+                <h3 th:text="${name}">이름</h3>
+
+                <!--
+                  📌 th:text="${email}"
+                  React 비교: <p>{email}</p>
+                -->
+                <p th:text="${email}">이메일</p>
+
+                <!--
+                  📌 th:text="${role}"
+                  React 비교: <span className="skill-tag">{role}</span>
+                -->
+                <span class="skill-tag" th:text="${role}">역할</span>
+            </div>
+        </div>
+
+        <!-- 핵심 차이점 -->
+        <div class="key-points">
+            <h3>🔑 핵심 차이점</h3>
+            <table class="diff-table">
+                <thead>
+                    <tr>
+                        <th>구분</th>
+                        <th>Thymeleaf</th>
+                        <th>React (Props)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>데이터 출발점</td>
+                        <td>서버 (Java Controller)</td>
+                        <td>부모 컴포넌트 (JSX 속성)</td>
+                    </tr>
+                    <tr>
+                        <td>전달 방법</td>
+                        <td><code>model.addAttribute("key", value)</code></td>
+                        <td><code>&lt;Child key={value} /&gt;</code></td>
+                    </tr>
+                    <tr>
+                        <td>사용 방법</td>
+                        <td><code>th:text="${key}"</code></td>
+                        <td><code>{key}</code> 또는 <code>{props.key}</code></td>
+                    </tr>
+                    <tr>
+                        <td>데이터 형태</td>
+                        <td>String, 객체, 리스트 등 Java 타입</td>
+                        <td>string, object, array 등 JS 타입</td>
+                    </tr>
+                    <tr>
+                        <td>수정 가능?</td>
+                        <td>View에서 읽기 전용</td>
+                        <td>Props는 읽기 전용 (불변)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 추가 설명 -->
+        <div class="key-points">
+            <h3>📖 th:text의 동작 원리</h3>
+            <p>Thymeleaf의 <code>th:text</code>는 태그의 텍스트 내용을 교체합니다.</p>
+            <pre class="code-block">
+&lt;!-- 서버 처리 전 (템플릿 원본) --&gt;
+&lt;h3 th:text="${name}"&gt;이름&lt;/h3&gt;
+                        ↑ 이 텍스트는 "기본값" (디자이너 미리보기용)
+
+&lt;!-- 서버 처리 후 (브라우저에 전달되는 HTML) --&gt;
+&lt;h3&gt;김철수&lt;/h3&gt;
+      ↑ Controller에서 넣은 실제 값으로 교체됨</pre>
+        </div>
+
+        <div class="next-step">
+            <a th:href="@{/demo/step2}" class="btn-next">다음: STEP 2 - 리스트 + 조건부 렌더링 →</a>
+        </div>
+    </div>
+</body>
+</html>

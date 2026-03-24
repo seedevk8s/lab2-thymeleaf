@@ -1,0 +1,75 @@
+<mxfile host="Electron" agent="draw.io" version="29.6.1">
+  <diagram id="map-access" name="Map 데이터 접근 방법">
+    <mxGraphModel dx="1400" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;&lt;font style=&quot;font-size: 20px&quot;&gt;Map 데이터 접근: Java Map vs POJO vs JavaScript&lt;/font&gt;&lt;/b&gt;" style="text;html=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="250" y="20" width="550" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="map-box" value="&lt;b&gt;&lt;font style=&quot;font-size: 14px&quot;&gt;Lab 2: Map 사용&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;font face=&quot;Consolas&quot;&gt;// Controller&lt;br&gt;Map.of(&quot;name&quot;, &quot;김철수&quot;,&lt;br&gt;       &quot;email&quot;, &quot;kim@test.com&quot;,&lt;br&gt;       &quot;active&quot;, true)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#E65100;align=left;spacingLeft=15;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="300" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="pojo-box" value="&lt;b&gt;&lt;font style=&quot;font-size: 14px&quot;&gt;Lab 1: POJO 클래스 사용&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;font face=&quot;Consolas&quot;&gt;// UserProfile.java&lt;br&gt;private String name;&lt;br&gt;private String email;&lt;br&gt;public String getName() {...}&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;align=left;spacingLeft=15;" vertex="1" parent="1">
+          <mxGeometry x="380" y="80" width="300" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="js-box" value="&lt;b&gt;&lt;font style=&quot;font-size: 14px&quot;&gt;React: JavaScript 객체&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;font face=&quot;Consolas&quot;&gt;// App.jsx&lt;br&gt;const user = {&lt;br&gt;  name: &quot;김철수&quot;,&lt;br&gt;  email: &quot;kim@test.com&quot;,&lt;br&gt;  active: true&lt;br&gt;};&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;align=left;spacingLeft=15;" vertex="1" parent="1">
+          <mxGeometry x="720" y="80" width="280" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="thyme-access" value="&lt;b&gt;Thymeleaf에서 접근 (공통 문법!)&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;Consolas&quot; style=&quot;font-size: 14px&quot;&gt;${user.name}&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E5F5;strokeColor=#7B1FA2;" vertex="1" parent="1">
+          <mxGeometry x="200" y="250" width="300" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="map-internal" value="&lt;b&gt;Map 내부 동작:&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;Consolas&quot;&gt;${user.name}&lt;br&gt;→ user.get(&quot;name&quot;)&lt;br&gt;→ &quot;김철수&quot;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#E65100;" vertex="1" parent="1">
+          <mxGeometry x="40" y="350" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="pojo-internal" value="&lt;b&gt;POJO 내부 동작:&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;Consolas&quot;&gt;${user.name}&lt;br&gt;→ user.getName()&lt;br&gt;→ &quot;김철수&quot;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;" vertex="1" parent="1">
+          <mxGeometry x="290" y="350" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="js-internal" value="&lt;b&gt;JS 내부 동작:&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;Consolas&quot;&gt;user.name&lt;br&gt;→ 프로퍼티 접근&lt;br&gt;→ &quot;김철수&quot;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;" vertex="1" parent="1">
+          <mxGeometry x="540" y="350" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" style="strokeWidth=2;" edge="1" parent="1" source="thyme-access" target="map-internal">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" style="strokeWidth=2;" edge="1" parent="1" source="thyme-access" target="pojo-internal">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" style="strokeWidth=2;" edge="1" parent="1" source="thyme-access" target="js-internal">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="&lt;b&gt;핵심:&lt;/b&gt; Thymeleaf에서 ${user.name}은 내부적으로 Map/POJO를 자동 판별!&lt;br&gt;개발자는 같은 . 표기법으로 접근하면 됨 (JavaScript의 user.name과 동일)" style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#FFF9C4;strokeColor=#F9A825;" vertex="1" parent="1">
+          <mxGeometry x="120" y="470" width="550" height="50" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="map-list" name="List&lt;Map&gt; 데이터 구조">
+    <mxGraphModel dx="1400" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;&lt;font style=&quot;font-size: 18px&quot;&gt;List&amp;lt;Map&amp;lt;String,Object&amp;gt;&amp;gt; 데이터 구조&lt;/font&gt;&lt;/b&gt;" style="text;html=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="300" y="20" width="400" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="list-label" value="&lt;b&gt;users (List)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E5F5;strokeColor=#7B1FA2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="70" width="700" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="map0" value="&lt;b&gt;users.get(0) — Map&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;font face=&quot;Consolas&quot;&gt;&quot;id&quot;     → 1&lt;br&gt;&quot;name&quot;   → &quot;김철수&quot;&lt;br&gt;&quot;email&quot;  → &quot;kim@test.com&quot;&lt;br&gt;&quot;active&quot; → true&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCEDC8;strokeColor=#689F38;align=left;spacingLeft=15;" vertex="1" parent="1">
+          <mxGeometry x="40" y="110" width="220" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="map1" value="&lt;b&gt;users.get(1) — Map&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;font face=&quot;Consolas&quot;&gt;&quot;id&quot;     → 2&lt;br&gt;&quot;name&quot;   → &quot;이영희&quot;&lt;br&gt;&quot;email&quot;  → &quot;lee@test.com&quot;&lt;br&gt;&quot;active&quot; → false&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE0B2;strokeColor=#E65100;align=left;spacingLeft=15;" vertex="1" parent="1">
+          <mxGeometry x="280" y="110" width="220" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="map2" value="&lt;b&gt;users.get(2) — Map&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;font face=&quot;Consolas&quot;&gt;&quot;id&quot;     → 3&lt;br&gt;&quot;name&quot;   → &quot;박민준&quot;&lt;br&gt;&quot;email&quot;  → &quot;park@test.com&quot;&lt;br&gt;&quot;active&quot; → true&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCEDC8;strokeColor=#689F38;align=left;spacingLeft=15;" vertex="1" parent="1">
+          <mxGeometry x="520" y="110" width="220" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="js-compare" value="&lt;b&gt;JavaScript 비교:&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;Consolas&quot;&gt;const users = [&lt;br&gt;  { id: 1, name: &quot;김철수&quot;, email: &quot;kim@test.com&quot;, active: true },&lt;br&gt;  { id: 2, name: &quot;이영희&quot;, email: &quot;lee@test.com&quot;, active: false },&lt;br&gt;  { id: 3, name: &quot;박민준&quot;, email: &quot;park@test.com&quot;, active: true }&lt;br&gt;];&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;align=left;spacingLeft=15;" vertex="1" parent="1">
+          <mxGeometry x="40" y="270" width="500" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="Java의 List&amp;lt;Map&amp;gt; = JavaScript의 Array of Objects — 동일한 구조!" style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#FFF9C4;strokeColor=#F9A825;" vertex="1" parent="1">
+          <mxGeometry x="40" y="400" width="500" height="35" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

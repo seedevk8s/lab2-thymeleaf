@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head><meta charset="UTF-8"><title>STEP 1</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div class="container">
+    <nav class="nav"><a th:href="@{/}">홈</a><span class="nav-current">STEP 1</span><a th:href="@{/step2}">STEP 2 →</a></nav>
+    <header class="lab-header"><div class="badge">STEP 1</div><h1>기본 Props 전달</h1></header>
+
+    <div class="comparison-box">
+        <div class="comparison-col thymeleaf-side"><h3>🍃 Thymeleaf</h3>
+            <pre class="code-block">model.addAttribute("name","김철수");
+// step1.html
+&lt;h3 th:text="${name}"&gt;이름&lt;/h3&gt;
+&lt;p th:text="${email}"&gt;이메일&lt;/p&gt;</pre></div>
+        <div class="vs-divider">VS</div>
+        <div class="comparison-col react-side"><h3>⚛️ React</h3>
+            <pre class="code-block">// Props로 전달
+&lt;UserCard
+  name="김철수"
+  email="kim@test.com"
+/&gt;</pre></div>
+    </div>
+
+    <div class="result-section"><h2>렌더링 결과</h2>
+        <div class="profile-card">
+            <h3 th:text="${name}">이름</h3>
+            <p th:text="${email}">이메일</p>
+            <span class="skill-tag" th:text="${role}">역할</span>
+        </div>
+    </div>
+    <a th:href="@{/step2}" class="btn-next">STEP 2 →</a>
+</div></body></html>

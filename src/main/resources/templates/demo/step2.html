@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>STEP 2: 리스트 + 조건부 렌더링</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+
+        <nav class="nav">
+            <a th:href="@{/demo}">🏠 홈</a>
+            <a th:href="@{/demo/step1}">← STEP 1</a>
+            <span class="nav-current">STEP 2: 리스트 + 조건부</span>
+            <a th:href="@{/demo/step3}">STEP 3 →</a>
+        </nav>
+
+        <header class="lab-header">
+            <div class="badge step2">STEP 2</div>
+            <h1>리스트 + 조건부 렌더링</h1>
+            <p class="subtitle">th:each + th:if vs React map() + && 비교</p>
+        </header>
+
+        <!--
+          ============================================================
+          📌 리스트 렌더링 개념
+          ============================================================
+
+          배열/리스트의 각 항목을 화면에 반복 출력하는 것
+
+          [Thymeleaf]
+          Controller에서:
+            List<Map<String,Object>> users = new ArrayList<>();
+            users.add(Map.of("name","김철수","active",true));
+            model.addAttribute("users", users);
+
+          HTML에서:
+            <div th:each="user : ${users}">     ← 리스트를 순회
+              <h3 th:text="${user.name}">이름</h3>
+            </div>
+
+          [React]
+            const users = [{ name:"김철수", active:true }, ...];
+            {users.map(user => (
+              <div key={user.id}>
+                <h3>{user.name}</h3>
+              </div>
+            ))}
+
+          ============================================================
+          📌 Map 데이터 접근 방법
+          ============================================================
+
+          Java Controller에서 Map.of("name","김철수")로 데이터를 만들면
+          Thymeleaf에서 ${user.name}으로 접근 가능
+
+          내부 동작:
+            ${user.name} → user.get("name") 호출
+            ${user.email} → user.get("email") 호출
+
+          ⚠️ Map은 getter 메서드가 없지만, Thymeleaf이 자동으로
+             .name을 .get("name")으로 변환해줍니다.
+
+          비교:
+            Java 객체:  ${user.name} → user.getName()
+            Java Map:   ${user.name} → user.get("name")
+            JavaScript: user.name (동일한 점 표기법)
+          ============================================================
+        -->
+
+        <!-- 리스트 렌더링 비교 -->
+        <div class="comparison-box">
+            <div class="comparison-col thymeleaf-side">
+                <h3>🍃 Thymeleaf (th:each + th:if)</h3>
+                <pre class="code-block">
+&lt;!-- 리스트 반복: th:each --&gt;
+&lt;div th:each="user : ${users}"&gt;
+  &lt;h3 th:text="${user.name}"&gt;이름&lt;/h3&gt;
+  &lt;p th:text="${user.email}"&gt;이메일&lt;/p&gt;
+
+  &lt;!-- 조건부: th:if / th:unless --&gt;
+  &lt;span th:if="${user.active}"&gt;활성&lt;/span&gt;
+  &lt;span th:unless="${user.active}"&gt;비활성&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;!-- Java Controller --&gt;
+List&lt;Map&gt; users = new ArrayList&lt;&gt;();
+users.add(Map.of(
+  "name","김철수",
+  "active",true
+));
+model.addAttribute("users", users);</pre>
+            </div>
+            <div class="vs-divider">VS</div>
+            <div class="comparison-col react-side">
+                <h3>⚛️ React (map() + &&)</h3>
+                <pre class="code-block">
+const users = [
+  { id:1, name:"김철수", active:true },
+  { id:2, name:"이영희", active:false },
+  { id:3, name:"박민준", active:true }
+];
+
+{users.map(user =&gt; (
+  &lt;div key={user.id}&gt;
+    &lt;h3&gt;{user.name}&lt;/h3&gt;
+    &lt;p&gt;{user.email}&lt;/p&gt;
+
+    {/* 조건부: 삼항 연산자 */}
+    {user.active
+      ? &lt;span&gt;활성&lt;/span&gt;
+      : &lt;span&gt;비활성&lt;/span&gt;}
+  &lt;/div&gt;
+))}</pre>
+            </div>
+        </div>
+
+        <!-- 실제 렌더링 결과 -->
+        <div class="result-section">
+            <h2>📌 렌더링 결과 - th:each + th:if</h2>
+            <div class="profiles-grid">
+                <!--
+                  📌 th:each="user : ${users}"
+                  Controller에서 model.addAttribute("users", users)로 넣은 리스트를 순회
+
+                  user 변수에 Map 객체가 하나씩 들어감:
+                    1회차: user = {id:1, name:"김철수", email:"kim@test.com", active:true}
+                    2회차: user = {id:2, name:"이영희", email:"lee@test.com", active:false}
+                    3회차: user = {id:3, name:"박민준", email:"park@test.com", active:true}
+
+                  React 비교: {users.map(user => <UserCard key={user.id} {...user} />)}
+                -->
+                <div th:each="user : ${users}" class="profile-card">
+
+                    <!-- 📌 ${user.name} → Map.get("name") 호출 -->
+                    <!-- React: <h3>{user.name}</h3> -->
+                    <h3 th:text="${user.name}">이름</h3>
+
+                    <!-- 📌 ${user.email} → Map.get("email") 호출 -->
+                    <p th:text="${user.email}">이메일</p>
+
+                    <div class="badge-container">
+                        <!--
+                          📌 th:if="${user.active}"
+                          user.active가 true일 때만 이 태그가 렌더링됨
+                          React 비교: {user.active && <span className="badge">활성</span>}
+
+                          📌 th:unless="${user.active}"
+                          user.active가 false일 때만 이 태그가 렌더링됨
+                          React 비교: {!user.active && <span className="badge">비활성</span>}
+                          또는 삼항: {user.active ? <Active/> : <Inactive/>}
+                        -->
+                        <span th:if="${user.active}" class="badge senior">활성</span>
+                        <span th:unless="${user.active}" class="badge junior">비활성</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 핵심 차이점 -->
+        <div class="key-points">
+            <h3>🔑 핵심 차이점</h3>
+            <table class="diff-table">
+                <thead>
+                    <tr>
+                        <th>구분</th>
+                        <th>Thymeleaf</th>
+                        <th>React</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>리스트 반복</td>
+                        <td><code>th:each="item : ${list}"</code></td>
+                        <td><code>{list.map(item =&gt; ...)}</code></td>
+                    </tr>
+                    <tr>
+                        <td>고유 키</td>
+                        <td>자동 처리 (별도 지정 불필요)</td>
+                        <td><code>key={item.id}</code> 필수!</td>
+                    </tr>
+                    <tr>
+                        <td>조건: true일 때</td>
+                        <td><code>th:if="${condition}"</code></td>
+                        <td><code>{condition && &lt;el/&gt;}</code></td>
+                    </tr>
+                    <tr>
+                        <td>조건: false일 때</td>
+                        <td><code>th:unless="${condition}"</code></td>
+                        <td><code>{!condition && &lt;el/&gt;}</code></td>
+                    </tr>
+                    <tr>
+                        <td>양자택일</td>
+                        <td><code>th:if</code> + <code>th:unless</code></td>
+                        <td><code>{cond ? &lt;A/&gt; : &lt;B/&gt;}</code></td>
+                    </tr>
+                    <tr>
+                        <td>데이터 형태</td>
+                        <td><code>List&lt;Map&lt;String,Object&gt;&gt;</code></td>
+                        <td><code>[{ name: "...", ... }]</code></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- th:each 상태 변수 설명 -->
+        <div class="key-points">
+            <h3>📖 th:each 상태 변수 (iterStat)</h3>
+            <p>Thymeleaf의 <code>th:each</code>는 반복 상태를 자동으로 추적합니다.</p>
+            <pre class="code-block">
+&lt;div th:each="user, iterStat : ${users}"&gt;
+  인덱스: &lt;span th:text="${iterStat.index}"&gt;&lt;/span&gt;     &lt;!-- 0, 1, 2 --&gt;
+  순번:   &lt;span th:text="${iterStat.count}"&gt;&lt;/span&gt;     &lt;!-- 1, 2, 3 --&gt;
+  총 수:  &lt;span th:text="${iterStat.size}"&gt;&lt;/span&gt;      &lt;!-- 3 --&gt;
+  첫번째? &lt;span th:text="${iterStat.first}"&gt;&lt;/span&gt;     &lt;!-- true/false --&gt;
+  마지막? &lt;span th:text="${iterStat.last}"&gt;&lt;/span&gt;      &lt;!-- true/false --&gt;
+&lt;/div&gt;
+
+React 비교: map()의 두 번째 파라미터 index
+  {users.map((user, index) =&gt; &lt;div key={index}&gt;...&lt;/div&gt;)}</pre>
+        </div>
+
+        <div class="next-step">
+            <a th:href="@{/demo/step3}" class="btn-next">다음: STEP 3 - Fragment 재사용 →</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<body>
+
+<!--
+  ============================================================
+  📌 th:fragment="card(user)" 문법 설명
+  ============================================================
+
+  th:fragment는 재사용 가능한 HTML 조각을 "정의"하는 것입니다.
+  Java의 메서드 선언, React의 컴포넌트 정의와 같은 개념입니다.
+
+  ┌─────────────────────────────────────────────────┐
+  │  th:fragment="card(user)"                       │
+  │                 ↑     ↑                          │
+  │          fragment 이름  파라미터                  │
+  │        (자유롭게 지정)  (호출 시 데이터를 받음)    │
+  └─────────────────────────────────────────────────┘
+
+  Java 비유:
+    public void card(Map<String,Object> user) { ... }
+                 ↑ 이름       ↑ 파라미터
+
+  이 fragment를 다른 파일에서 "호출"할 때:
+    <div th:replace="~{demo/fragments/usercard :: card(${user})}">
+                       ↑ 파일 경로                ↑ 이름  ↑ 전달할 데이터
+
+  즉, th:fragment = "정의(선언)" = React의 export default Component
+      th:replace  = "호출(사용)" = React의 import + <Component />
+
+  ============================================================
+  React 비교:
+
+    // 정의 (UserCard.jsx)
+    const UserCard = ({ user }) => (        ← th:fragment="card(user)"
+      <div className="profile-card">
+        <h3>{user.name}</h3>
+        <p>{user.email}</p>
+      </div>
+    );
+    export default UserCard;                ← fragment 파일에 정의 = export
+
+    // 호출 (App.jsx)
+    import UserCard from './UserCard';      ← ~{fragments/usercard :: ...}
+    <UserCard user={user} />                ← card(${user})
+  ============================================================
+-->
+<div th:fragment="card(user)" class="profile-card">
+
+    <!--
+      ============================================================
+      📌 ${user.name}, ${user.email} 해석 방법
+      ============================================================
+
+      user는 어디서 온 걸까? → 데이터 전달 흐름:
+
+      ① Controller:
+         Map.of("name","김철수","email","kim@test.com","role","Frontend","active",true)
+         이런 Map 객체들을 리스트로 만들어 Model에 담음
+
+      ② step3.html:
+         th:each="user : ${activeUsers}"
+                   ↑ 이 변수에 Map 객체가 하나씩 들어감
+
+      ③ step3.html:
+         th:replace="~{demo/fragments/usercard :: card(${user})}"
+         그 user를 이 fragment에 파라미터로 전달
+
+      ④ 이 파일:
+         th:fragment="card(user)"
+                           ↑ 여기서 받은 user = Map<String,Object> 객체
+
+      ============================================================
+      📌 Map 데이터 접근
+
+      이 프로젝트에서는 Java 클래스(POJO) 대신 Map을 사용합니다.
+      Thymeleaf은 Map도 객체처럼 . 표기법으로 접근 가능:
+
+        ${user.name}   → user.get("name")   → "김철수"
+        ${user.email}  → user.get("email")  → "kim@test.com"
+        ${user.role}   → user.get("role")   → "Frontend"
+        ${user.active} → user.get("active") → true
+
+      Lab 1에서는 UserProfile 클래스를 사용:
+        ${profile.name} → profile.getName() 호출
+
+      Lab 2에서는 Map을 사용:
+        ${user.name} → user.get("name") 호출
+
+      → Thymeleaf 입장에서는 동일한 . 표기법!
+      → JavaScript의 user.name과도 동일한 문법!
+      ============================================================
+    -->
+
+    <!-- 📌 ${user.name} → Map.get("name") 호출 -->
+    <!-- React: <h3>{user.name}</h3> -->
+    <h3 th:text="${user.name}">이름</h3>
+
+    <!-- 📌 ${user.email} → Map.get("email") 호출 -->
+    <!-- React: <p>{user.email}</p> -->
+    <p th:text="${user.email}">이메일</p>
+
+    <!--
+      📌 th:if / th:unless = React의 조건부 렌더링
+      React: {user.active ? <span>활성</span> : <span>비활성</span>}
+
+      th:if="${user.active}"     → active가 true일 때만 렌더링
+      th:unless="${user.active}" → active가 false일 때만 렌더링
+    -->
+    <div class="badge-container">
+        <span th:if="${user.active}" class="badge senior">활성</span>
+        <span th:unless="${user.active}" class="badge junior">비활성</span>
+    </div>
+</div>
+
+</body>
+</html>

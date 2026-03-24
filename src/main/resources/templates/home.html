@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head><meta charset="UTF-8"><title>LAB 2: 컴포넌트와 Props</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div class="container">
+    <div class="lab-header"><h1>LAB 2: 컴포넌트와 Props</h1>
+        <p>React Props ↔ Thymeleaf model.addAttribute + th:text 비교</p></div>
+    <div class="home-grid">
+        <a th:href="@{/step1}" class="home-card"><div class="card-badge">STEP 1</div>
+            <h2>기본 Props 전달</h2><p>model.addAttribute vs props</p></a>
+        <a th:href="@{/step2}" class="home-card"><div class="card-badge">STEP 2</div>
+            <h2>리스트+조건부</h2><p>th:each vs map() · th:if vs &&</p></a>
+        <a th:href="@{/step3}" class="home-card"><div class="card-badge">STEP 3</div>
+            <h2>Fragment 재사용</h2><p>th:fragment vs Children Props</p></a>
+    </div>
+</div></body></html>

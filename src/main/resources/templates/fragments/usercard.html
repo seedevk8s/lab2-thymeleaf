@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<body>
+<div th:fragment="card(user)" class="profile-card">
+  <h3 th:text="${user.name}">이름</h3>
+  <p th:text="${user.email}">이메일</p>
+  <div class="badge-container">
+    <span th:if="${user.active}" class="badge senior">활성</span>
+    <span th:unless="${user.active}" class="badge junior">비활성</span>
+  </div>
+</div>
+</body></html>

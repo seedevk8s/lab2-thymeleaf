@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>LAB 2: 컴포넌트와 Props (React 비교용)</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <header class="lab-header main-header">
+            <h1>🍃 LAB 2: 컴포넌트와 Props</h1>
+            <p class="subtitle">React LAB 2와 동일한 내용을 Thymeleaf로 구현한 실행가능 비교 버전</p>
+        </header>
+
+        <div class="home-grid">
+            <a th:href="@{/demo/step1}" class="home-card step1-card">
+                <div class="card-badge">STEP 1</div>
+                <h2>기본 Props 전달</h2>
+                <p>model.addAttribute vs props<br>단일 데이터 전달 비교</p>
+                <span class="card-arrow">시작 →</span>
+            </a>
+            <a th:href="@{/demo/step2}" class="home-card step2-card">
+                <div class="card-badge">STEP 2</div>
+                <h2>리스트 + 조건부</h2>
+                <p>th:each vs map()<br>th:if vs && 조건부 렌더링</p>
+                <span class="card-arrow">시작 →</span>
+            </a>
+            <a th:href="@{/demo/step3}" class="home-card step3-card">
+                <div class="card-badge">STEP 3</div>
+                <h2>Fragment 재사용</h2>
+                <p>th:fragment vs Children Props<br>th:replace vs import</p>
+                <span class="card-arrow">시작 →</span>
+            </a>
+        </div>
+
+        <div class="info-box">
+            <h3>📌 사용법</h3>
+            <ol>
+                <li>각 Step을 순서대로 클릭하여 Thymeleaf 결과를 확인합니다.</li>
+                <li>각 페이지에서 Thymeleaf 코드와 React 코드를 나란히 비교합니다.</li>
+                <li>이후 React LAB 2의 프로젝트에서 동일한 결과를 구현해봅니다.</li>
+            </ol>
+        </div>
+
+        <div class="info-box" style="margin-top:1rem;background:#f0fdf4;border-color:#86efac;">
+            <h3>📖 LAB 2 핵심 개념</h3>
+            <table class="diff-table">
+                <thead>
+                    <tr>
+                        <th>개념</th>
+                        <th>Thymeleaf</th>
+                        <th>React</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>데이터 전달</td>
+                        <td><code>model.addAttribute()</code></td>
+                        <td><code>&lt;Component prop={value} /&gt;</code></td>
+                    </tr>
+                    <tr>
+                        <td>리스트 반복</td>
+                        <td><code>th:each</code></td>
+                        <td><code>array.map()</code></td>
+                    </tr>
+                    <tr>
+                        <td>조건부 렌더링</td>
+                        <td><code>th:if / th:unless</code></td>
+                        <td><code>{condition && ...}</code></td>
+                    </tr>
+                    <tr>
+                        <td>컴포넌트 재사용</td>
+                        <td><code>th:fragment + th:replace</code></td>
+                        <td><code>import + export</code></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

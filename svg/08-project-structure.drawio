@@ -1,0 +1,146 @@
+<mxfile host="Electron" agent="draw.io" version="29.6.1">
+  <diagram id="structure" name="Lab2 프로젝트 구조">
+    <mxGraphModel dx="1400" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;&lt;font style=&quot;font-size: 20px&quot;&gt;Lab2-Thymeleaf 프로젝트 구조&lt;/font&gt;&lt;/b&gt;" style="text;html=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="350" y="20" width="400" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="root" value="&lt;b&gt;lab2-thymeleaf/&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1a1f35;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="380" y="80" width="200" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="src" value="&lt;b&gt;src/main/&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E5F5;strokeColor=#7B1FA2;" vertex="1" parent="1">
+          <mxGeometry x="380" y="140" width="200" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="a-root-src" style="strokeWidth=2;" edge="1" parent="1" source="root" target="src">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="java" value="&lt;b&gt;java/&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#E65100;" vertex="1" parent="1">
+          <mxGeometry x="120" y="210" width="180" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="resources" value="&lt;b&gt;resources/&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;" vertex="1" parent="1">
+          <mxGeometry x="550" y="210" width="180" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="a-src-java" style="" edge="1" parent="1" source="src" target="java">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a-src-res" style="" edge="1" parent="1" source="src" target="resources">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="controller-pkg" value="&lt;b&gt;controller/&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#E65100;" vertex="1" parent="1">
+          <mxGeometry x="40" y="270" width="180" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="a-java-ctrl" style="" edge="1" parent="1" source="java" target="controller-pkg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lab2ctrl" value="Lab2Controller.java&lt;br&gt;&lt;font color=&quot;#64748b&quot;&gt;(기본 - 주석 없음)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFDE7;strokeColor=#F9A825;" vertex="1" parent="1">
+          <mxGeometry x="40" y="320" width="180" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="democtrl" value="Lab2DemoController.java&lt;br&gt;&lt;font color=&quot;#2E7D32&quot;&gt;(데모 - 상세 주석)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;" vertex="1" parent="1">
+          <mxGeometry x="40" y="375" width="180" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="templates" value="&lt;b&gt;templates/&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;" vertex="1" parent="1">
+          <mxGeometry x="450" y="270" width="120" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="static-dir" value="&lt;b&gt;static/css/&lt;/b&gt;&lt;br&gt;style.css" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;" vertex="1" parent="1">
+          <mxGeometry x="700" y="270" width="120" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="a-res-tpl" style="" edge="1" parent="1" source="resources" target="templates">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a-res-static" style="" edge="1" parent="1" source="resources" target="static-dir">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="basic-files" value="&lt;b&gt;기본 템플릿 (주석 없음)&lt;/b&gt;&lt;br&gt;home.html&lt;br&gt;step1.html&lt;br&gt;step2.html&lt;br&gt;step3.html&lt;br&gt;fragments/usercard.html" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFDE7;strokeColor=#F9A825;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="350" y="330" width="200" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="demo-files" value="&lt;b&gt;&lt;font color=&quot;#2E7D32&quot;&gt;demo/ 템플릿 (상세 주석)&lt;/font&gt;&lt;/b&gt;&lt;br&gt;demo/home.html&lt;br&gt;demo/step1.html&lt;br&gt;demo/step2.html&lt;br&gt;demo/step3.html&lt;br&gt;demo/fragments/usercard.html" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="580" y="330" width="220" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="a-tpl-basic" style="" edge="1" parent="1" source="templates" target="basic-files">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a-tpl-demo" style="" edge="1" parent="1" source="templates" target="demo-files">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="svg-dir" value="&lt;b&gt;svg/&lt;/b&gt;&lt;br&gt;draw.io 다이어그램들" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE4EC;strokeColor=#C62828;" vertex="1" parent="1">
+          <mxGeometry x="380" y="480" width="200" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="a-root-svg" style="dashed=1;" edge="1" parent="1" source="root" target="svg-dir">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="900" y="98" />
+              <mxPoint x="900" y="503" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="url-box" value="&lt;b&gt;접근 URL:&lt;/b&gt;&lt;br&gt;기본: localhost:8085/ → home.html&lt;br&gt;데모: localhost:8085/demo → demo/home.html" style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#FFF9C4;strokeColor=#F9A825;" vertex="1" parent="1">
+          <mxGeometry x="300" y="560" width="350" height="60" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="react-structure" name="React 프로젝트 구조 비교">
+    <mxGraphModel dx="1400" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;&lt;font style=&quot;font-size: 18px&quot;&gt;프로젝트 구조 비교: Thymeleaf vs React&lt;/font&gt;&lt;/b&gt;" style="text;html=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="300" y="20" width="400" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="thyme-root" value="&lt;b&gt;🍃 lab2-thymeleaf/&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2E7D32;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="40" y="70" width="400" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="t-ctrl" value="controller/Lab2Controller.java" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#E65100;" vertex="1" parent="1">
+          <mxGeometry x="60" y="110" width="250" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="t-ctrl-desc" value="= App.jsx (데이터 준비)" style="text;html=1;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="320" y="110" width="150" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="t-home" value="templates/home.html" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;" vertex="1" parent="1">
+          <mxGeometry x="60" y="150" width="250" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="t-home-desc" value="= Home.jsx" style="text;html=1;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="320" y="150" width="150" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="t-step" value="templates/step1~3.html" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;" vertex="1" parent="1">
+          <mxGeometry x="60" y="190" width="250" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="t-step-desc" value="= Step1~3.jsx" style="text;html=1;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="320" y="190" width="150" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="t-frag" value="fragments/usercard.html" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E5F5;strokeColor=#7B1FA2;" vertex="1" parent="1">
+          <mxGeometry x="60" y="230" width="250" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="t-frag-desc" value="= UserCard.jsx (재사용)" style="text;html=1;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="320" y="230" width="150" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="t-css" value="static/css/style.css" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;" vertex="1" parent="1">
+          <mxGeometry x="60" y="270" width="250" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="t-css-desc" value="= App.css / index.css" style="text;html=1;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="320" y="270" width="150" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="react-root" value="&lt;b&gt;⚛️ lab2-app/ (React)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1565C0;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="520" y="70" width="400" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="r-app" value="src/App.jsx" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#E65100;" vertex="1" parent="1">
+          <mxGeometry x="540" y="110" width="250" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="r-home" value="src/components/Home.jsx" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;" vertex="1" parent="1">
+          <mxGeometry x="540" y="150" width="250" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="r-steps" value="src/components/Step1~3.jsx" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;" vertex="1" parent="1">
+          <mxGeometry x="540" y="190" width="250" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="r-card" value="src/components/UserCard.jsx" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE4EC;strokeColor=#C62828;" vertex="1" parent="1">
+          <mxGeometry x="540" y="230" width="250" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="r-css" value="src/App.css" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;" vertex="1" parent="1">
+          <mxGeometry x="540" y="270" width="250" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

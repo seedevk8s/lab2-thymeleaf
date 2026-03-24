@@ -1,0 +1,10 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: lab2-thymeleaf
+
+  thymeleaf:
+    cache: false        # 템플릿 캐시 비활성화 (개발 시 수정 즉시 반영)
+    encoding: UTF-8

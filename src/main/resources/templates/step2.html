@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head><meta charset="UTF-8"><title>STEP 2</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div class="container">
+    <nav class="nav"><a th:href="@{/}">홈</a><a th:href="@{/step1}">← STEP 1</a><span class="nav-current">STEP 2</span><a th:href="@{/step3}">STEP 3 →</a></nav>
+    <header class="lab-header"><div class="badge step2">STEP 2</div><h1>리스트 + 조건부 렌더링</h1></header>
+    <div class="result-section">
+        <h2>th:each + th:if 렌더링 결과</h2>
+        <div class="profiles-grid">
+            <div th:each="user : ${users}" class="profile-card">
+                <h3 th:text="${user.name}">이름</h3>
+                <p th:text="${user.email}">이메일</p>
+                <div class="badge-container">
+                    <span th:if="${user.active}" class="badge senior">활성</span>
+                    <span th:unless="${user.active}" class="badge junior">비활성</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <a th:href="@{/step3}" class="btn-next">STEP 3 →</a>
+</div></body></html>

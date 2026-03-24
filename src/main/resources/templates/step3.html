@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head><meta charset="UTF-8"><title>STEP 3</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div class="container">
+    <nav class="nav"><a th:href="@{/}">홈</a><a th:href="@{/step2}">← STEP 2</a><span class="nav-current">STEP 3</span></nav>
+    <header class="lab-header"><div class="badge step3">STEP 3</div><h1>Fragment 재사용 (Children Props 비교)</h1></header>
+
+    <h2 style="margin:1rem 0 0.5rem">🟢 활성 사용자</h2>
+    <div class="profiles-grid">
+        <th:block th:each="user : ${activeUsers}">
+            <div th:replace="~{fragments/usercard :: card(${user})}">카드</div>
+        </th:block>
+    </div>
+
+    <h2 style="margin:1.5rem 0 0.5rem">🔴 비활성 사용자</h2>
+    <div class="profiles-grid">
+        <th:block th:each="user : ${inactiveUsers}">
+            <div th:replace="~{fragments/usercard :: card(${user})}">카드</div>
+        </th:block>
+    </div>
+</div></body></html>

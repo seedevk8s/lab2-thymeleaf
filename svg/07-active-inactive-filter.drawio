@@ -1,0 +1,64 @@
+<mxfile host="Electron" agent="draw.io" version="29.6.1">
+  <diagram id="filter-flow" name="활성/비활성 사용자 필터링 흐름">
+    <mxGraphModel dx="1400" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;&lt;font style=&quot;font-size: 20px&quot;&gt;STEP 3: 활성/비활성 사용자 분리 렌더링 흐름&lt;/font&gt;&lt;/b&gt;" style="text;html=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="250" y="20" width="550" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="controller" value="&lt;b&gt;Controller (Lab2Controller.java)&lt;/b&gt;&lt;br&gt;&lt;br&gt;서버에서 미리 활성/비활성 분리" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#E65100;" vertex="1" parent="1">
+          <mxGeometry x="350" y="80" width="300" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="active-list" value="&lt;b&gt;&lt;font color=&quot;#2E7D32&quot;&gt;activeUsers&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;br&gt;김철수 (Frontend, active:true)&lt;br&gt;박민준 (Full Stack, active:true)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;" vertex="1" parent="1">
+          <mxGeometry x="100" y="200" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="inactive-list" value="&lt;b&gt;&lt;font color=&quot;#C62828&quot;&gt;inactiveUsers&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;br&gt;이영희 (Backend, active:false)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEBEE;strokeColor=#C62828;" vertex="1" parent="1">
+          <mxGeometry x="600" y="200" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#2E7D32;" edge="1" parent="1" source="controller" target="active-list">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#C62828;" edge="1" parent="1" source="controller" target="inactive-list">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="view-label" value="&lt;b&gt;&lt;font style=&quot;font-size: 14px&quot;&gt;step3.html (View)&lt;/font&gt;&lt;/b&gt;" style="text;html=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="370" y="320" width="250" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="active-section" value="&lt;b&gt;🟢 활성 사용자 섹션&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;font face=&quot;Consolas&quot;&gt;th:each=&quot;user : ${activeUsers}&quot;&lt;br&gt;→ card fragment 호출 × 2회&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;" vertex="1" parent="1">
+          <mxGeometry x="40" y="370" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="inactive-section" value="&lt;b&gt;🔴 비활성 사용자 섹션&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;font face=&quot;Consolas&quot;&gt;th:each=&quot;user : ${inactiveUsers}&quot;&lt;br&gt;→ card fragment 호출 × 1회&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEBEE;strokeColor=#C62828;" vertex="1" parent="1">
+          <mxGeometry x="600" y="370" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#2E7D32;" edge="1" parent="1" source="active-list" target="active-section">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a4" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#C62828;" edge="1" parent="1" source="inactive-list" target="inactive-section">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fragment-box" value="&lt;b&gt;공통 Fragment&lt;/b&gt;&lt;br&gt;(fragments/usercard.html)&lt;br&gt;&lt;br&gt;&lt;font face=&quot;Consolas&quot;&gt;th:fragment=&quot;card(user)&quot;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E5F5;strokeColor=#7B1FA2;" vertex="1" parent="1">
+          <mxGeometry x="350" y="500" width="250" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="a5" style="edgeStyle=orthogonalEdgeStyle;dashed=1;strokeColor=#7B1FA2;" edge="1" parent="1" source="active-section" target="fragment-box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a6" style="edgeStyle=orthogonalEdgeStyle;dashed=1;strokeColor=#7B1FA2;" edge="1" parent="1" source="inactive-section" target="fragment-box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="card1" value="&lt;b&gt;김철수&lt;/b&gt;&lt;br&gt;kim@test.com&lt;br&gt;🟢 활성" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;" vertex="1" parent="1">
+          <mxGeometry x="40" y="630" width="140" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="card2" value="&lt;b&gt;박민준&lt;/b&gt;&lt;br&gt;park@test.com&lt;br&gt;🟢 활성" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;" vertex="1" parent="1">
+          <mxGeometry x="200" y="630" width="140" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="card3" value="&lt;b&gt;이영희&lt;/b&gt;&lt;br&gt;lee@test.com&lt;br&gt;🔴 비활성" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEBEE;strokeColor=#C62828;" vertex="1" parent="1">
+          <mxGeometry x="600" y="630" width="140" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="react-note" value="&lt;b&gt;React 비교:&lt;/b&gt; const activeUsers = users.filter(u =&amp;gt; u.active); → 클라이언트에서 필터링&lt;br&gt;&lt;b&gt;Thymeleaf:&lt;/b&gt; Controller에서 미리 분리해서 Model에 담음 → 서버에서 필터링" style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#FFF9C4;strokeColor=#F9A825;" vertex="1" parent="1">
+          <mxGeometry x="150" y="730" width="600" height="50" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

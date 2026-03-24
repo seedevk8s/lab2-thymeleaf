@@ -1,0 +1,83 @@
+<mxfile host="Electron" agent="draw.io" version="29.6.1">
+  <diagram id="step-summary" name="Lab2 전체 Step 요약">
+    <mxGraphModel dx="1400" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;&lt;font style=&quot;font-size: 20px&quot;&gt;LAB 2: 컴포넌트와 Props — 전체 학습 로드맵&lt;/font&gt;&lt;/b&gt;" style="text;html=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="300" y="20" width="500" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="step1" value="&lt;b&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;STEP 1&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;기본 Props 전달&lt;/b&gt;&lt;br&gt;&lt;hr&gt;&lt;br&gt;🍃 model.addAttribute()&lt;br&gt;🍃 th:text=&quot;${name}&quot;&lt;br&gt;&lt;br&gt;⚛️ &amp;lt;UserCard name=&quot;...&quot; /&amp;gt;&lt;br&gt;⚛️ { name }" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;align=left;spacingLeft=15;verticalAlign=top;spacingTop=5;" vertex="1" parent="1">
+          <mxGeometry x="40" y="90" width="280" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="step2" value="&lt;b&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;STEP 2&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;리스트 + 조건부&lt;/b&gt;&lt;br&gt;&lt;hr&gt;&lt;br&gt;🍃 th:each=&quot;user : ${users}&quot;&lt;br&gt;🍃 th:if / th:unless&lt;br&gt;🍃 Map 데이터 접근&lt;br&gt;&lt;br&gt;⚛️ users.map(user =&amp;gt; ...)&lt;br&gt;⚛️ {cond &amp;amp;&amp;amp; &amp;lt;el/&amp;gt;}" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;align=left;spacingLeft=15;verticalAlign=top;spacingTop=5;" vertex="1" parent="1">
+          <mxGeometry x="380" y="90" width="280" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="step3" value="&lt;b&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;STEP 3&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;Fragment 재사용&lt;/b&gt;&lt;br&gt;&lt;hr&gt;&lt;br&gt;🍃 th:fragment=&quot;card(user)&quot;&lt;br&gt;🍃 th:replace=&quot;~{...}&quot;&lt;br&gt;🍃 th:block 활용&lt;br&gt;&lt;br&gt;⚛️ export/import&lt;br&gt;⚛️ &amp;lt;UserCard user={u} /&amp;gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E5F5;strokeColor=#7B1FA2;align=left;spacingLeft=15;verticalAlign=top;spacingTop=5;" vertex="1" parent="1">
+          <mxGeometry x="720" y="90" width="280" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow1" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=3;strokeColor=#3b82f6;" edge="1" parent="1" source="step1" target="step2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow2" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=3;strokeColor=#3b82f6;" edge="1" parent="1" source="step2" target="step3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="skill1" value="&lt;b&gt;습득 기술:&lt;/b&gt;&lt;br&gt;데이터 바인딩" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF9C4;strokeColor=#F9A825;" vertex="1" parent="1">
+          <mxGeometry x="90" y="310" width="180" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="skill2" value="&lt;b&gt;습득 기술:&lt;/b&gt;&lt;br&gt;반복 + 분기 처리" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF9C4;strokeColor=#F9A825;" vertex="1" parent="1">
+          <mxGeometry x="430" y="310" width="180" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="skill3" value="&lt;b&gt;습득 기술:&lt;/b&gt;&lt;br&gt;코드 재사용 패턴" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF9C4;strokeColor=#F9A825;" vertex="1" parent="1">
+          <mxGeometry x="770" y="310" width="180" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="goal" value="&lt;b&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;🎯 LAB 2 목표: React의 Props 개념을 Thymeleaf로 이해하기&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;br&gt;Thymeleaf의 model.addAttribute + th:text/th:each/th:if/th:fragment가&lt;br&gt;React의 props + {}/map()/&amp;amp;&amp;amp;/import-export와 1:1 대응됨을 체험" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1a1f35;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="150" y="400" width="700" height="80" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="key-concepts" name="Lab2 핵심 개념 마인드맵">
+    <mxGraphModel dx="1400" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="center" value="&lt;b&gt;&lt;font style=&quot;font-size: 18px&quot;&gt;LAB 2&lt;br&gt;컴포넌트와 Props&lt;/font&gt;&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1a1f35;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="400" y="250" width="180" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="n1" value="&lt;b&gt;데이터 전달&lt;/b&gt;&lt;br&gt;model.addAttribute&lt;br&gt;= React props" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;" vertex="1" parent="1">
+          <mxGeometry x="120" y="60" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" value="&lt;b&gt;변수 출력&lt;/b&gt;&lt;br&gt;th:text=&quot;${name}&quot;&lt;br&gt;= {name}" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;" vertex="1" parent="1">
+          <mxGeometry x="400" y="60" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="&lt;b&gt;리스트 반복&lt;/b&gt;&lt;br&gt;th:each&lt;br&gt;= map()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#E65100;" vertex="1" parent="1">
+          <mxGeometry x="680" y="60" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="n4" value="&lt;b&gt;조건부&lt;/b&gt;&lt;br&gt;th:if / th:unless&lt;br&gt;= &amp;amp;&amp;amp; / 삼항" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E5F5;strokeColor=#7B1FA2;" vertex="1" parent="1">
+          <mxGeometry x="700" y="250" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" value="&lt;b&gt;Fragment 재사용&lt;/b&gt;&lt;br&gt;th:fragment + th:replace&lt;br&gt;= import/export" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE4EC;strokeColor=#C62828;" vertex="1" parent="1">
+          <mxGeometry x="680" y="430" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="n6" value="&lt;b&gt;Map 데이터&lt;/b&gt;&lt;br&gt;${user.name}&lt;br&gt;= user.get(&quot;name&quot;)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCEDC8;strokeColor=#689F38;" vertex="1" parent="1">
+          <mxGeometry x="400" y="430" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="n7" value="&lt;b&gt;th:block&lt;/b&gt;&lt;br&gt;투명 래퍼 태그&lt;br&gt;(렌더링 시 제거)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF9C4;strokeColor=#F9A825;" vertex="1" parent="1">
+          <mxGeometry x="120" y="430" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="n8" value="&lt;b&gt;속성 우선순위&lt;/b&gt;&lt;br&gt;replace(100) &amp;gt; each(200)&lt;br&gt;⚠️ 같은 태그 주의" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFCDD2;strokeColor=#C62828;" vertex="1" parent="1">
+          <mxGeometry x="80" y="250" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" style="strokeColor=#1565C0;" edge="1" parent="1" source="center" target="n1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" style="strokeColor=#2E7D32;" edge="1" parent="1" source="center" target="n2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" style="strokeColor=#E65100;" edge="1" parent="1" source="center" target="n3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" style="strokeColor=#7B1FA2;" edge="1" parent="1" source="center" target="n4"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" style="strokeColor=#C62828;" edge="1" parent="1" source="center" target="n5"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6" style="strokeColor=#689F38;" edge="1" parent="1" source="center" target="n6"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e7" style="strokeColor=#F9A825;" edge="1" parent="1" source="center" target="n7"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e8" style="strokeColor=#C62828;" edge="1" parent="1" source="center" target="n8"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
